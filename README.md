@@ -1,7 +1,7 @@
 # ProofCall
 
-[![ProofCall on Glama](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall)
-[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.christurtleday--hue%2Fproofcall-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.christurtleday-hue/proofcall)
+[![ProofCall on Glama](https://glama.ai/mcp/connectors/io.github.caretaker-co/proofcall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.caretaker-co/proofcall)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.caretaker-co%2Fproofcall-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.caretaker-co/proofcall)
 
 **Verify-before-charge escrow for AI agent tool calls, with Ed25519 signed receipts and spend-capped sub-wallets.**
 
@@ -11,7 +11,7 @@ This repository is the **ProofCall MCP client**: a zero-dependency stdio-to-HTTP
 
 - Service: https://proofcall.caretaker-co.workers.dev (machine-readable JSON)
 - Remote MCP endpoint (Streamable HTTP): `https://proofcall.caretaker-co.workers.dev/mcp`
-- Official MCP Registry: `io.github.christurtleday-hue/proofcall`
+- Official MCP Registry: `io.github.caretaker-co/proofcall`
 
 ## Why it matters
 
@@ -93,7 +93,7 @@ Cursor (`.cursor/mcp.json`) or Claude Desktop (`claude_desktop_config.json`):
       "command": "npx",
       "args": [
         "-y",
-        "github:christurtleday-hue/proofcall-mcp"
+        "github:caretaker-co/proofcall-mcp"
       ]
     }
   }
@@ -255,8 +255,8 @@ curl -s -X POST \
 
 ## Listings and machine-readable discovery
 
-- Glama (hosted MCP connector, ownership verified): https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall
-- Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.christurtleday-hue/proofcall
+- Glama (hosted MCP connector, ownership verified): https://glama.ai/mcp/connectors/io.github.caretaker-co/proofcall
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.caretaker-co/proofcall
 - llms.txt: https://proofcall.caretaker-co.workers.dev/llms.txt
 - Agent card (A2A): https://proofcall.caretaker-co.workers.dev/.well-known/agent.json
 - OpenAPI 3.1: https://proofcall.caretaker-co.workers.dev/openapi.json

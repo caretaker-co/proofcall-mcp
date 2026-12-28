@@ -2,7 +2,7 @@
   "name": "proofcall-mcp",
   "version": "1.0.0",
   "description": "ProofCall MCP client: stdio-to-HTTP bridge + SDK for verified, escrow-protected agent tool calls with signed receipts.",
-  "mcpName": "io.github.christurtleday-hue/proofcall",
+  "mcpName": "io.github.caretaker-co/proofcall",
   "license": "MIT",
   "author": "Caretaker Co.",
   "homepage": "https://proofcall.caretaker-co.workers.dev",
@@ -38,9 +38,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/christurtleday-hue/proofcall-mcp.git"
+    "url": "git+https://github.com/caretaker-co/proofcall-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/christurtleday-hue/proofcall-mcp/issues"
+    "url": "https://github.com/caretaker-co/proofcall-mcp/issues"
   }
 }
