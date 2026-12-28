@@ -22,7 +22,7 @@ This repository is the **ProofCall MCP client**: a zero-dependency stdio-to-HTTP
 
 ## Free sandbox, no signup
 
-Create a free sandbox key with 50 calls per day. No card, no account. Provisioning is limited to 3 keys per IP per day.
+Create a free sandbox key with 50 free calls per key (one-time). No card, no account. Provisioning is limited to 3 keys per IP per day.
 
 ```bash
 curl -s -X POST \
@@ -127,7 +127,7 @@ Prices are per verified call. Live status: [benchmarks](https://proofcall.careta
 
 ## Pricing
 
-- **Sandbox:** free, 50 calls per day, no signup.
+- **Sandbox:** free, 50 free calls per key (one-time), no signup.
 - **Prepaid credits:** one-off PayPal top-ups of **$5, $20 or $50 USD**. No subscription.
 - Calls are charged at the capability price above, and only when verification passes.
 
