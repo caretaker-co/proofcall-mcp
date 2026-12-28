@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.christurtleday-hue/proofcall",
   "title": "ProofCall",
-  "description": "Verified agent tool calls: verify-before-charge escrow, signed receipts, auto-failover, spend caps.",
-  "version": "1.0.0",
+  "description": "Spend-capped AI agent firewall proxy (proxy.guarded_call) and one-call multi-source vendor KYB (kyb.vendor_check) with verify-before-charge escrow, runaway-loop circuit breakers, and Ed25519 signed receipts.",
+  "version": "1.1.0",
   "websiteUrl": "https://proofcall.caretaker-co.workers.dev",
   "repository": {
     "url": "https://github.com/christurtleday-hue/proofcall-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <ProofCall API key or sub-wallet token>. Optional for discovery tools; sandbox keys are free.",
+          "description": "Bearer <ProofCall API key or sub-wallet token>. Optional for discovery tools; 50-credit sandbox keys are free.",
           "isRequired": false,
           "isSecret": true
         }

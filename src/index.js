@@ -87,11 +87,13 @@ export async function resolveApiKey({ apiKey, sandbox = true, log = () => {} } =
   return { apiKey: null, source: "none" };
 }
 
-async function request(path, { method = "GET", apiKey, body } = {}) {
+async function request(path, { method = "GET", apiKey, body, idempotencyKey, baseUrl } = {}) {
   const headers = { Accept: "application/json", "User-Agent": "proofcall-mcp" };
   if (apiKey) headers.Authorization = "Bearer " + apiKey;
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
   if (body !== undefined) headers["Content-Type"] = "application/json";
-  const res = await fetch(PROOFCALL_BASE_URL + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+  const root = (baseUrl || PROOFCALL_BASE_URL).replace(/\/+$/, "");
+  const res = await fetch(root + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
   const text = await res.text();
   let json;
   try { json = JSON.parse(text); } catch { json = { raw: text }; }
@@ -103,8 +105,12 @@ export class ProofCallClient {
     this.apiKey = apiKey || process.env.PROOFCALL_API_KEY || null;
     this.baseUrl = (baseUrl || PROOFCALL_BASE_URL).replace(/\/+$/, "");
   }
-  route(payload, { idempotencyKey } = {}) { return request("/v1/route", { method: "POST", apiKey: this.apiKey, body: payload }); }
-  execute(payload) { return request("/v1/execute", { method: "POST", apiKey: this.apiKey, body: payload }); }
+  route(payload, { idempotencyKey } = {}) { return request("/v1/route", { method: "POST", apiKey: this.apiKey, body: payload, idempotencyKey, baseUrl: this.baseUrl }); }
+  execute(payload, { idempotencyKey } = {}) { return request("/v1/execute", { method: "POST", apiKey: this.apiKey, body: payload, idempotencyKey, baseUrl: this.baseUrl }); }
+  /** Flagship #1: Spend-Capped External API & Tool Firewall Proxy ($0.01) */
+  guardedCall(input, { maxPriceUsd = 0.02, idempotencyKey } = {}) { return this.route({ capability: "proxy.guarded_call", input, max_price_usd: maxPriceUsd }, { idempotencyKey }); }
+  /** Flagship #2: One-Call Multi-Source Company & Domain KYB Verification ($0.03) */
+  kybVendorCheck(input, { maxPriceUsd = 0.05, idempotencyKey } = {}) { return this.route({ capability: "kyb.vendor_check", input, max_price_usd: maxPriceUsd }, { idempotencyKey }); }
   account() { return request("/v1/account", { apiKey: this.apiKey }); }
   receipt(receiptId) { return request("/v1/receipts/" + encodeURIComponent(receiptId)); }
   benchmarks() { return request("/v1/benchmarks"); }
