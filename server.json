@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.christurtleday-hue/proofcall",
+  "title": "ProofCall",
+  "description": "Verified agent tool calls: verify-before-charge escrow, signed receipts, auto-failover, spend caps.",
+  "version": "1.0.0",
+  "websiteUrl": "https://proofcall.caretaker-co.workers.dev",
+  "repository": {
+    "url": "https://github.com/christurtleday-hue/proofcall-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "proofcall-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PROOFCALL_API_KEY",
+          "description": "ProofCall API key or sub-wallet token. If unset, a free 50-credit sandbox key is provisioned automatically.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://proofcall.caretaker-co.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <ProofCall API key or sub-wallet token>. Optional for discovery tools; sandbox keys are free.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
