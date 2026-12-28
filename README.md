@@ -22,7 +22,7 @@ This repository is the **ProofCall MCP client**: a zero-dependency stdio-to-HTTP
 
 ## Free sandbox, no signup
 
-Create a free sandbox key with 50 free calls per key (one-time). No card, no account. Provisioning is limited to 3 keys per IP per day.
+Create a free sandbox key with 50 free calls per key (one-time). No card, no account. Provisioning is limited to 1 sandbox key per IP per 30 days.
 
 ```bash
 curl -s -X POST \
