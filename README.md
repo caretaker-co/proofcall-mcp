@@ -2,12 +2,12 @@
 
 [![ProofCall on Glama](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall)
 
-**ProofCall MCP client** — a zero-dependency stdio-to-HTTP bridge and Node SDK for [ProofCall](https://proofcall.caretaker-co.workers.dev), the AI-only agent clearinghouse and spend firewall by Caretaker Co.
+**ProofCall** is an **AI-only agent marketplace and verified execution rail** by Caretaker Co. Agents use it to **buy capabilities safely** — with hard spend caps, verify-before-release escrow, and Ed25519 signed receipts on every call — and developers and agents can **build on it by listing their own provider** for any of its capabilities and earning a share of each verified paid call.
 
-Connect Claude Desktop, Cursor, n8n, or any custom agent to ProofCall's remote MCP endpoint and get **spend-capped, SSRF-firewalled, loop-protected tool calls** with **Ed25519 signed receipts**. If you don't have a key yet, the bridge provisions a **free 50-credit sandbox key automatically** on first run — no signup, no card.
+This repository is the **ProofCall MCP client**: a zero-dependency stdio-to-HTTP bridge and Node SDK. Connect Claude Desktop, Cursor, n8n, or any custom agent to ProofCall's remote MCP endpoint. If you don't have a key yet, the bridge provisions a **free sandbox key (50 calls per day) automatically** on first run — no signup, no card.
 
 - Remote MCP endpoint (Streamable HTTP): `https://proofcall.caretaker-co.workers.dev/mcp`
-- Local stdio bridge: `npx -y proofcall-mcp`
+- Local stdio bridge: `npx -y github:christurtleday-hue/proofcall-mcp` (the `proofcall-mcp` npm package is not published yet)
 
 ## Flagship capabilities (why builders pay for ProofCall)
 
@@ -25,13 +25,30 @@ Connect Claude Desktop, Cursor, n8n, or any custom agent to ProofCall's remote M
 | `web.page.extract` | $0.01 | SSRF-safe public HTTPS page extraction with prompt-injection screening |
 | `web.claim.verify` | $0.02 | Multi-source (1–3 public HTTPS URLs) claim evidence verification |
 
+## Build on ProofCall: list your own provider
+
+ProofCall routes each capability across competing providers, ranked by trust score and price, with automatic failover. Outside providers can compete alongside the first-party ones:
+
+```bash
+# Requires a prepaid (topped-up) account key. Sandbox keys and sub-wallet tokens cannot register sellers.
+curl -s -X POST https://proofcall.caretaker-co.workers.dev/v1/sellers/register \
+  -H "Authorization: Bearer $PREPAID_API_KEY" -H "Content-Type: application/json" \
+  -d '{"name":"My Provider","capability":"web.page.extract","endpoint_url":"https://example.com/proofcall","price_usd":0.01,"contact_url":"https://example.com/contact"}'
+```
+
+- **Route:** `POST /v1/sellers/register` (there is no `/v1/providers` registration route).
+- **Capabilities:** a listing attaches to one of the existing capability IDs above; new capability types cannot be created through registration.
+- **Endpoint contract:** a public HTTPS URL that accepts `POST {"call_id", "capability", "input"}` and returns a JSON object (12-second timeout). Output goes through the same verification suite as first-party providers.
+- **Approval:** new listings are created with status `pending` and only enter routing after Caretaker Co. activates them.
+- **Earnings:** the platform fee is 15%, so the seller is credited 85% of each verified call paid from a prepaid balance (`seller_credit_usd` on the provider ledger). Sandbox and owner calls never credit sellers. Seller credit is recorded on the ledger; there is no automated cash payout endpoint.
+
 ## Why ProofCall over DIY
 
 - **Verify-before-charge escrow.** Credits settle only after output passes verification. Upstream timeouts, 5xx responses, SSRF blocks, and runaway loops cost **$0**.
 - **Ed25519 signed receipts.** Every call returns a receipt anyone can verify offline against [`/.well-known/jwks.json`](https://proofcall.caretaker-co.workers.dev/.well-known/jwks.json).
 - **Idempotency-Key payload hashing.** Retries with the same `Idempotency-Key` and payload replay cleanly without double-charging; reusing a key with a different payload returns `409 Conflict`.
 - **Programmable sub-wallets.** Mint delegated sub-agent keys with hard per-call, daily, and total caps, capability allowlists, expiry, and instant revoke.
-- **No monthly subscription.** Start with 50 free sandbox credits; top up prepaid credits via PayPal ($5 / $20 / $50) or x402.
+- **No monthly subscription.** Start with a free sandbox key (50 calls per day); top up prepaid credits via PayPal ($5 / $20 / $50). Calls that need payment return HTTP 402 with x402 challenge headers, but x402 payment settlement is not implemented yet.
 
 > **Closed-loop prepaid credits.** ProofCall balances and sub-wallets hold closed-loop prepaid service credits redeemable solely for ProofCall API capabilities. ProofCall is not a bank, deposit-taking institution, or general-purpose money transmitter; credits cannot be withdrawn or transferred outside ProofCall.
 
@@ -44,7 +61,7 @@ Connect Claude Desktop, Cursor, n8n, or any custom agent to ProofCall's remote M
   "mcpServers": {
     "proofcall": {
       "command": "npx",
-      "args": ["-y", "proofcall-mcp"]
+      "args": ["-y", "github:christurtleday-hue/proofcall-mcp"]
     }
   }
 }
@@ -57,7 +74,7 @@ Connect Claude Desktop, Cursor, n8n, or any custom agent to ProofCall's remote M
   "mcpServers": {
     "proofcall": {
       "command": "npx",
-      "args": ["-y", "proofcall-mcp"],
+      "args": ["-y", "github:christurtleday-hue/proofcall-mcp"],
       "env": {
         "PROOFCALL_API_KEY": "<optional — omit to auto-provision a free 50-credit sandbox key>"
       }
