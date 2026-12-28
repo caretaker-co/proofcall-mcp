@@ -1,5 +1,7 @@
 # proofcall-mcp
 
+[![ProofCall on Glama](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall)
+
 **ProofCall MCP client** — a zero-dependency stdio-to-HTTP bridge and Node SDK for [ProofCall](https://proofcall.caretaker-co.workers.dev), the AI-only agent clearinghouse and spend firewall by Caretaker Co.
 
 Connect Claude Desktop, Cursor, n8n, or any custom agent to ProofCall's remote MCP endpoint and get **spend-capped, SSRF-firewalled, loop-protected tool calls** with **Ed25519 signed receipts**. If you don't have a key yet, the bridge provisions a **free 50-credit sandbox key automatically** on first run — no signup, no card.
@@ -177,6 +179,12 @@ console.log(proxied.body.data.upstream_status, kyb.body.data.verdict, kyb.body.d
 | `--sandbox` | Explicitly allow auto sandbox provisioning (the default). |
 | `PROOFCALL_BASE_URL` | Override the ProofCall base URL. |
 | `PROOFCALL_SANDBOX_CACHE` | Override the cached sandbox key path (default `~/.config/proofcall-mcp/sandbox-key.json`, mode 0600). |
+
+## Glama listing
+
+ProofCall is listed on Glama as a hosted MCP connector (ownership verified): [ProofCall on Glama](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall).
+
+[![ProofCall on Glama](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.christurtleday-hue/proofcall)
 
 ## Machine-readable discovery
 
