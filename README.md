@@ -127,11 +127,15 @@ Prices are per verified call. Live status: [benchmarks](https://proofcall.careta
 
 ## Pricing
 
-- **Sandbox:** free, 50 free calls per key (one-time), no signup.
+- **Sandbox:** free, 50 free calls per key (one-time), no signup. Every attempt that reaches a provider counts, including failed checks. Sandbox proxy calls are GET only, and injection-flagged content is withheld unless you pass `strict_injection: false`.
 - **Prepaid credits:** one-off PayPal top-ups of **$5, $20 or $50 USD**. No subscription.
 - Calls are charged at the capability price above, and only when verification passes.
 
-An agent starts a top-up with `POST /v1/billing/paypal/create-order` using its API key; the response includes a PayPal approval link. Packs are listed at [/v1/billing/paypal/packs](https://proofcall.caretaker-co.workers.dev/v1/billing/paypal/packs). Calls that need payment return HTTP 402 with x402 challenge headers, but x402 payment settlement is not implemented yet.
+An agent starts a top-up with `POST /v1/billing/paypal/create-order` using its API key; the response includes a PayPal approval link. Packs are listed at [/v1/billing/paypal/packs](https://proofcall.caretaker-co.workers.dev/v1/billing/paypal/packs). When credit runs out, calls return HTTP 402 with an `ask_user` message the agent can pass to its human to approve a pack.
+
+**Refunds:** unused credit is refundable on request within 14 days; spent credit is not refundable. A chargeback or dispute freezes the key until it is resolved.
+
+**Limits:** API keys go in the `Authorization` header (keys inside MCP tool arguments are refused). Request bodies are capped at 64 KB.
 
 > **Closed-loop prepaid credits.** ProofCall balances and sub-wallets hold closed-loop prepaid service credits redeemable solely for ProofCall API capabilities. ProofCall is not a bank, deposit-taking institution, or general-purpose money transmitter; credits cannot be withdrawn or transferred outside ProofCall.
 
