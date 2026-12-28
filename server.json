@@ -9,24 +9,6 @@
     "url": "https://github.com/christurtleday-hue/proofcall-mcp",
     "source": "github"
   },
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "proofcall-mcp",
-      "version": "1.0.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "PROOFCALL_API_KEY",
-          "description": "ProofCall API key or sub-wallet token. If unset, a free 50-credit sandbox key is provisioned automatically.",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
-    }
-  ],
   "remotes": [
     {
       "type": "streamable-http",
